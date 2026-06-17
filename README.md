@@ -22,19 +22,18 @@ curl -fsSL https://get.pnpm.io/install.sh | sh -
    ```bash
    git clone https://github.com/xprtz/cms.git
    ````
-2. Build the Docker images
+2. Create the .env file from the sample file
+   ```bash
+   cp .env.example .env
+   ```
+3. Modify some values in the .env file
+   - `ADMINPASSWORD`: The password of the admin user, should not contain hashes. The default value in the sample contains a hash, so it will not work.
+   - `STRAPIPASSWORD`: The password of the strapi user, should not contain hashes.
+   - `AZURE_ENDPOINT`: The connection string of the Azure Communication Services. Go to the Azure portal and get the key there or ask Maarten.
+4. Build the Docker images. (NB: The credentials in the .env files will be placed in a volume, so if you need to change them later make sure to remove this volume and rebuild the docker images)
    ```bash
    docker compose build
    ```
-3. Create the .env file from the sample file
-   ```bash
-   cp .env.sample .env
-   ```
-4. Modify some values in the .env file
-   - `ADMINPASSWORD`: The password of the admin user, should not contain hashes. The default value in the sample contains a hash, so it will not work.
-   - `STRAPIPASSWORD`: The password of the strapi user, should not contain hashes.
-   - `AZURE_ENDPOINT`: The endpoint of the Azure Communication Services. Go to the Azure portal and get the key there or ask Maarten.
-
 5. Start the containers
    ```bash
    docker compose up
