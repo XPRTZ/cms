@@ -304,7 +304,7 @@ export interface UiTitel extends Struct.ComponentSchema {
 }
 
 declare module '@strapi/strapi' {
-  export module Public {
+  export namespace Public {
     export interface ComponentSchemas {
       'elements.button': ElementsButton;
       'elements.list-item': ElementsListItem;
