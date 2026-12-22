@@ -43,7 +43,14 @@ curl -fsSL https://get.pnpm.io/install.sh | sh -
     pnpm install
     pnpm develop
     ```
-7. Open the Strapi admin panel in your browser
+
+7. To transfer data into the CMS, run:
+   ```bash
+   pnpm run strapi transfer --from <your-cms-endpoint> --from-token <your-cms-access-token>
+   ```
+   Go to the XPRTZ vault and get the details there.
+
+8. Open the Strapi admin panel in your browser
    ```bash
    http://localhost:1337/admin
    ```
