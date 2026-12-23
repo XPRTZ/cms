@@ -19,9 +19,8 @@ resource postgreSql 'Microsoft.DBforPostgreSQL/flexibleServers@2023-12-01-previe
     version: '14'
     storage: {
       storageSizeGB: 32
-      type: 'PremiumV2_LRS'
-      iops: 3000
-      throughput: 125
+      type: 'Premium_LRS'
+      autoGrow: 'Enabled'
     }
     network: {
       publicNetworkAccess: 'Enabled'
